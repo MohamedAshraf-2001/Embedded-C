@@ -4,16 +4,31 @@
 ---
 
 ## Table of Contents
-1. [The STM32F103C8 Memory Map](#2-the-stm32f103c8-memory-map)
-2. [Project structure](#4-project-structure)
-3. [The Linker Script — linker_script.ld](#5-the-linker-script--linker_scriptld)
-4. [The Startup File — startup.s](#6-the-startup-file--startups)
-5. [The Application — main.c](#7-the-application--mainc)
-6. [The Makefile — build system](#8-the-makefile--build-system)
-7. [Building step-by-step](#9-building-step-by-step)
-8. [Reading the build output](#10-reading-the-build-output)
-9. [Flashing to hardware](#11-flashing-to-hardware)
-10. [Concept map](#13-concept-map)
+1. [What "bare-metal" actually means](#1-what-bare-metal-actually-means)
+2. [The STM32F103C8 Memory Map](#2-the-stm32f103c8-memory-map)
+3. [Toolchain installation](#3-toolchain-installation)
+4. [Project structure](#4-project-structure)
+5. [The Linker Script — linker_script.ld](#5-the-linker-script--linker_scriptld)
+6. [The Startup File — startup.s](#6-the-startup-file--startups)
+7. [The Application — main.c](#7-the-application--mainc)
+8. [The Makefile — build system](#8-the-makefile--build-system)
+9. [Building step-by-step](#9-building-step-by-step)
+10. [Reading the build output](#10-reading-the-build-output)
+11. [Flashing to hardware](#11-flashing-to-hardware)
+12. [Common errors and fixes](#12-common-errors-and-fixes)
+13. [Concept map](#13-concept-map)
+
+---
+
+## 1. What "bare-metal" actually means
+
+When you use a normal C project on a PC, an enormous amount of invisible
+machinery runs *before* `main()`:
+- The OS kernel loads your program into RAM
+- The C runtime (`crt0`) zeroes your globals and calls constructors
+- The dynamic linker resolves shared library symbols
+
+On an STM32, **none of that exists**. When you press reset:
 
 ```
 Power / Reset
