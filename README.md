@@ -547,4 +547,3 @@ GND      ──────── GND
 
 ---
 
-*End of tutorial. All files are in the project archive.*
